@@ -1,5 +1,5 @@
 from django import forms
-from .models import MediaItem, UserMedia
+from .models import MediaItem, UserMedia, BookDetails, MovieDetails, GameDetails
 
 # shared catalog info
 class MediaItemForm(forms.ModelForm):
@@ -17,7 +17,7 @@ class UserMediaForm(forms.ModelForm):
         model = UserMedia
         
         # ensures user only access these fields
-        fields = ['rating', 'review', 'notes']
+        fields = ['rating', 'review', 'notes', 'pages_read', 'minutes_watched', 'hours_played', 'achievements_unlocked']
         widgets = {
             "rating": forms.HiddenInput(),
             "review": forms.Textarea(attrs={
@@ -30,3 +30,21 @@ class UserMediaForm(forms.ModelForm):
 
             })
         }
+
+class BookDetailsForm(forms.ModelForm):
+    class Meta:
+        model = BookDetails
+        fields = ['total_pages']
+
+
+class MovieDetailsForm(forms.ModelForm):
+    class Meta:
+        model = MovieDetails
+        fields = ['runtime_minutes']
+
+
+class GameDetailsForm(forms.ModelForm):
+    class Meta:
+        model = GameDetails
+        fields = ['estimated_hours', 'total_achievements']
+    

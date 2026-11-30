@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import MediaItem, UserMedia
-from .forms import MediaItemForm, UserMediaForm
+from .forms import MediaItemForm, UserMediaForm, BookDetailsForm, MovieDetailsForm, GameDetailsForm
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
@@ -29,8 +29,31 @@ def add_media(request):
             media.created_by = request.user
             media.save()
 
-            messages.success(request, "Media successfully added!")
-            return redirect("catalog:media_list")
+            media_type = media.media_type.type_name
+
+            if media_type == "Book":
+                details_form = BookDetailsForm(request.POST)
+
+            elif media_type == "Movie":
+                details_form = MovieDetailsForm(request.POST)
+
+            elif media_type == "Game":
+                details_form = GameDetailsForm(request.POST)
+
+            else:
+                messages.error(request, "Invalid media type.")
+                media.delete()
+                return redirect("catalog:add_media")
+
+            if details_form.is_valid():
+                details = details_form.save(commit=False)
+                details.media = media
+                details.save()
+
+                messages.success(request, "Media successfully added!")
+                return redirect("catalog:media_list")
+
+            media.delete()
 
     else:
         form = MediaItemForm()
