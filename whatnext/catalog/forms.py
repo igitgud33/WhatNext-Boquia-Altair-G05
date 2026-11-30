@@ -19,16 +19,7 @@ class UserMediaForm(forms.ModelForm):
         # ensures user only access these fields
         fields = ['rating', 'review', 'notes']
         widgets = {
-            "ratings": forms.Select(
-                choices=[
-                    ("", "Select a rating"),
-                    (1, "1 Star"),
-                    (2, "2 Stars"),
-                    (3, "3 Stars"),
-                    (4, "4 Stars"),
-                    (5, "5 Stars"),
-                ]
-            ),
+            "rating": forms.HiddenInput(),
             "review": forms.Textarea(attrs={
                 "rows": 4,
                 "placeholder": "Write your review..."

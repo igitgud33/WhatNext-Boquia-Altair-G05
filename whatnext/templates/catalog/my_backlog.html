@@ -50,7 +50,7 @@
                             </form>
 
                              <a href="{% url 'catalog:edit_user_media' entry.id %}" class="btn btn-outline-primary btn-sm mt-2">
-                                    Edit Ratings | Reviews | Notes</a>
+                                    Ratings & Reviews</a>
 
                             <form method="POST" action="{% url 'catalog:remove_from_backlog' entry.id %}" class="mt-2">
                                 {% csrf_token %}    
