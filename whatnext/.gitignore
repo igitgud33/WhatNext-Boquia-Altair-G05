@@ -28,3 +28,6 @@ media/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Django DB
+db.sqlite3
