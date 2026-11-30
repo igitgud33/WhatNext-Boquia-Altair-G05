@@ -29,5 +29,5 @@ media/
 .DS_Store
 Thumbs.db
 
-# Django DB
+#Django DB
 db.sqlite3
