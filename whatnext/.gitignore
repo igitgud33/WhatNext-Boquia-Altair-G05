@@ -29,5 +29,4 @@ media/
 .DS_Store
 Thumbs.db
 
-#Django DB
-db.sqlite3
+
