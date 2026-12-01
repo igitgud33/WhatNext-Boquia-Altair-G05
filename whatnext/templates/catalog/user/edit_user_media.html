@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Edit My Review - WhatNext{% endblock %}
@@ -20,6 +19,45 @@
                         {% csrf_token %}
 
                         {{ form.rating }}
+
+                        <div class="mb-4">
+                        <h5 class="mb-3">Progress Tracking</h5>
+
+                        {% if entry.media.media_type.type_name == "Book" %}
+                            <div class="mb-3">
+                                <label for="{{ form.pages_read.id_for_label }}" class="form-label">
+                                    Pages Read
+                                </label>
+                                {{ form.pages_read }}
+                                {{ form.pages_read.errors }}
+                            </div>
+
+                        {% elif entry.media.media_type.type_name == "Movie" %}
+                            <div class="mb-3">
+                                <label for="{{ form.minutes_watched.id_for_label }}" class="form-label">
+                                    Minutes Watched
+                                </label>
+                                {{ form.minutes_watched }}
+                                {{ form.minutes_watched.errors }}
+                            </div>
+
+                        {% elif entry.media.media_type.type_name == "Game" %}
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">
+                                    Achievements
+                                </label>
+
+                                {{ form.achievements_unlocked }}
+                                {{ form.achievements_unlocked.errors }}
+
+                                {% if not form.achievements_unlocked.field.queryset.exists %}
+                                    <p class="text-muted">
+                                        No achievements have been added to this game yet.
+                                    </p>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
 
                         <div class="mb-4">
                             <label class="form-label">Rating:</label>

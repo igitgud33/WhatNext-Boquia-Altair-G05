@@ -4,9 +4,9 @@
 {% block title %}Edit Media - WhatNext{% endblock %}
 
 {% block content %}
-<div class="container mt-4">
+<div class="container mt-4 mb-5">
     <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
+        <div class="col-md-9 col-lg-8">
 
             <div class="card shadow-sm border-0">
                 <div class="card-body p-4">
@@ -18,6 +18,127 @@
 
                         {{ form.as_p }}
 
+                        {% if details_form %}
+                            <hr>
+                            <h5 class="mb-3">Media Details</h5>
+                            {{ details_form.as_p }}
+                        {% endif %}
+
+                        {% if achievement_formset %}
+                            <hr>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Game Achievements</h5>
+                                    <small class="text-muted">
+                                        Manage this game's achievement list.
+                                    </small>
+                                </div>
+
+                                <span class="badge bg-secondary" id="achievement-count">
+                                    {{ achievement_formset.initial_form_count }} achievements
+                                </span>
+                            </div>
+
+                            {{ achievement_formset.management_form }}
+                            {{ achievement_formset.non_form_errors }}
+
+                            <div id="achievement-list"
+                                 data-prefix="{{ achievement_formset.prefix }}">
+
+                                {% for achievement_form in achievement_formset %}
+                                    <div class="achievement-row border rounded p-3 mb-2">
+
+                                        {{ achievement_form.id }}
+
+                                        <div class="row g-2 align-items-start">
+
+                                            <div class="col-md-4">
+                                                <label class="form-label small fw-semibold">
+                                                    Achievement Name
+                                                </label>
+                                                {{ achievement_form.name }}
+                                                {{ achievement_form.name.errors }}
+                                            </div>
+
+                                            <div class="col-md-7">
+                                                <label class="form-label small fw-semibold">
+                                                    Description
+                                                </label>
+                                                {{ achievement_form.description }}
+                                                {{ achievement_form.description.errors }}
+                                            </div>
+
+                                            <div class="col-md-1 d-flex justify-content-end">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-outline-danger remove-achievement"
+                                                        title="Remove achievement">
+                                                    &times;
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="d-none">
+                                            {{ achievement_form.DELETE }}
+                                        </div>
+
+                                        {{ achievement_form.non_field_errors }}
+
+                                    </div>
+                                {% endfor %}
+
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-primary mt-2"
+                                    id="add-achievement">
+                                + Add Achievement
+                            </button>
+
+                            <p class="text-muted small mt-2 mb-0">
+                                Changes to all achievements will be saved together.
+                            </p>
+
+                            <template id="empty-achievement-form">
+                                <div class="achievement-row border rounded p-3 mb-2">
+
+                                    {{ achievement_formset.empty_form.id }}
+
+                                    <div class="row g-2 align-items-start">
+
+                                        <div class="col-md-4">
+                                            <label class="form-label small fw-semibold">
+                                                Achievement Name
+                                            </label>
+                                            {{ achievement_formset.empty_form.name }}
+                                        </div>
+
+                                        <div class="col-md-7">
+                                            <label class="form-label small fw-semibold">
+                                                Description
+                                            </label>
+                                            {{ achievement_formset.empty_form.description }}
+                                        </div>
+
+                                        <div class="col-md-1 d-flex justify-content-end">
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-danger remove-achievement">
+                                                &times;
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-none">
+                                        {{ achievement_formset.empty_form.DELETE }}
+                                    </div>
+
+                                </div>
+                            </template>
+
+                        {% endif %}
+
                         <div class="d-flex justify-content-between mt-4">
                             <a href="{% url 'catalog:media_list' %}"
                                class="btn btn-secondary">
@@ -28,6 +149,7 @@
                                 Save Changes
                             </button>
                         </div>
+
                     </form>
 
                 </div>
@@ -36,4 +158,62 @@
         </div>
     </div>
 </div>
+
+{% if achievement_formset %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const list = document.getElementById("achievement-list");
+    const addButton = document.getElementById("add-achievement");
+    const template = document.getElementById("empty-achievement-form");
+    const countBadge = document.getElementById("achievement-count");
+
+    const prefix = list.dataset.prefix;
+    const totalForms = document.getElementById(`id_${prefix}-TOTAL_FORMS`);
+
+    function updateCount() {
+        const activeRows = [...list.querySelectorAll(".achievement-row")]
+            .filter(row => !row.classList.contains("d-none"));
+
+        countBadge.textContent = `${activeRows.length} achievements`;
+    }
+
+    addButton.addEventListener("click", function () {
+        const index = Number(totalForms.value);
+
+        const html = template.innerHTML.replaceAll(
+            "__prefix__",
+            index
+        );
+
+        list.insertAdjacentHTML("beforeend", html);
+
+        totalForms.value = index + 1;
+        updateCount();
+    });
+
+    list.addEventListener("click", function (event) {
+        const button = event.target.closest(".remove-achievement");
+
+        if (!button) return;
+
+        const row = button.closest(".achievement-row");
+        const deleteInput = row.querySelector(
+            'input[name$="-DELETE"]'
+        );
+
+        if (deleteInput) {
+            deleteInput.checked = true;
+        }
+
+        row.classList.add("d-none");
+        updateCount();
+    });
+
+    updateCount();
+});
+</script>
+{% endif %}
+
 {% endblock %}
+
+

@@ -1,14 +1,111 @@
 {% extends "base.html" %}
 
+{% block title %}Dashboard - WhatNext{% endblock %}
+
 {% block content %}
-<h2>Welcome, {{ user.first_name|default:user.username }}!</h2>
-<ul>
-    <li>Role: {{ user.get_role_display }}</li>
-    <li>Members: {{ member_count }}</li>
-    <li>Last Login: {{ user.last_login|date:"M d, Y" }}</li>
-</ul>
-<a href="{% url 'profile' %}">Edit Profile</a>
-{% if is_admin %}
-    <a href="{% url 'admin_panel' %}">Open Admin Panel</a>
-{% endif %}
+<div class="container mt-4">
+
+    <!-- Welcome -->
+    <div class="mb-4">
+        <h2>Welcome, {{ user.first_name|default:user.username }}!</h2>
+        <p class="text-muted">Here's an overview of your media backlog.</p>
+
+        <a href="{% url 'profile' %}" class="btn btn-outline-primary btn-sm">
+            Edit Profile
+        </a>
+
+        {% if is_admin %}
+            <a href="{% url 'admin_panel' %}" class="btn btn-outline-dark btn-sm">
+                Admin Panel
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- Account Information -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h5>Account Information</h5>
+            <p class="mb-1">Role: {{ user.get_role_display }}</p>
+            <p class="mb-1">Total Members: {{ member_count }}</p>
+            <p class="mb-0">
+                Last Login: {{ user.last_login|date:"M d, Y"|default:"First login" }}
+            </p>
+        </div>
+    </div>
+
+    <!-- Backlog Statistics -->
+    <h4 class="mb-3">My Backlog</h4>
+
+    <div class="row g-3 mb-4">
+        {% for item in status_counts %}
+            <div class="col-6 col-md">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body text-center">
+                        <p class="text-muted mb-1">{{ item.label }}</p>
+                        <h3 class="mb-0">{{ item.count }}</h3>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Progress Tracking -->
+        
+    <h4 class="mb-3">Currently In Progress</h4>
+
+    {% for item in progress_items %}
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <h5 class="mb-1">{{ item.entry.media.title }}</h5>
+                        <small class="text-muted">
+                            {{ item.entry.media.media_type.type_name }}
+                        </small>
+                    </div>
+
+                    {% if item.has_total %}
+                        <strong>{{ item.percentage|floatformat:1 }}%</strong>
+                    {% else %}
+                        <span class="text-muted">No total available</span>
+                    {% endif %}
+                </div>
+
+                {% if item.has_total %}
+                    <div class="progress mb-2" style="height: 12px;">
+                        <div
+                            class="progress-bar bg-success"
+                            role="progressbar"
+                            style="width: {{ item.percentage }}%;"
+                            aria-valuenow="{{ item.percentage }}"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
+                        </div>
+                    </div>
+
+                    <small class="text-muted">
+                        {{ item.progress }} / {{ item.total }}
+                        {% if item.total == 1 %}{{ item.unit }}{% else %}{{ item.unit_plural }}{% endif %}
+                        · {{ item.remaining }}
+                        {% if item.remaining == 1 %}{{ item.unit }}{% else %}{{ item.unit_plural }}{% endif %}
+                        remaining
+                    </small>
+                {% else %}
+                    <p class="text-muted mb-0">
+                        Add the total value in Edit Media to enable progress tracking.
+                    </p>
+                {% endif %}
+
+            </div>
+        </div>
+
+    {% empty %}
+        <p class="text-muted">
+            You don't have any media currently in progress.
+        </p>
+    {% endfor %}
+
+
+</div>
 {% endblock %}
