@@ -63,6 +63,7 @@ def add_media(request):
     })
 
 # edit media view
+
 @login_required
 def edit_media(request, media_id):
     media = get_object_or_404(MediaItem, id=media_id)
@@ -71,46 +72,63 @@ def edit_media(request, media_id):
         messages.error(request, "You do not have permission to edit this media.")
         return redirect("catalog:media_list")
 
-    #determine appropriate detail form based on type
+    # Determine the appropriate details form
     media_type = media.media_type.type_name
-
 
     if media_type == "Book":
         details_form_class = BookDetailsForm
         details_instance = getattr(media, "book_details", None)
-    
+
     elif media_type == "Movie":
         details_form_class = MovieDetailsForm
         details_instance = getattr(media, "movie_details", None)
-   
+
     elif media_type == "Game":
         details_form_class = GameDetailsForm
         details_instance = getattr(media, "game_details", None)
-    
+
     else:
         details_form_class = None
         details_instance = None
 
-
     if request.method == "POST":
-        form = MediaItemForm(request.POST, request.FILES, instance=media)
+        form = MediaItemForm(
+            request.POST,
+            request.FILES,
+            instance=media
+        )
 
-        if form.is_valid():
+        details_form = details_form_class(
+            request.POST,
+            instance=details_instance
+        ) if details_form_class else None
+
+        if form.is_valid() and (
+            details_form is None or details_form.is_valid()
+        ):
             form.save()
+
+            if details_form:
+                details = details_form.save(commit=False)
+                details.media = media
+                details.save()
+
             messages.success(request, "Media successfully updated!")
             return redirect("catalog:media_list")
+
     else:
         form = MediaItemForm(instance=media)
 
         details_form = details_form_class(
             instance=details_instance
         ) if details_form_class else None
-    
+
     return render(request, "catalog/admin/edit_media.html", {
         "form": form,
         "details_form": details_form,
         "media": media
     })
+
 
 # delete media view
 @login_required

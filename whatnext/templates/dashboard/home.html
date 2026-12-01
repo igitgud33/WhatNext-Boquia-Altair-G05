@@ -50,62 +50,59 @@
     </div>
 
     <!-- Progress Tracking -->
+        
     <h4 class="mb-3">Currently In Progress</h4>
 
-    {% if progress_items %}
-        <div class="row g-3">
-            {% for item in progress_items %}
-                <div class="col-12">
-                    <div class="card shadow-sm border-0">
-                        <div class="card-body">
+    {% for item in progress_items %}
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-body">
 
-                            <h5>{{ item.entry.media.title }}</h5>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <h5 class="mb-1">{{ item.entry.media.title }}</h5>
+                        <small class="text-muted">
+                            {{ item.entry.media.media_type.type_name }}
+                        </small>
+                    </div>
 
-                            <p class="text-muted mb-2">
-                                {{ item.entry.media.media_type.type_name }}
-                            </p>
+                    {% if item.has_total %}
+                        <strong>{{ item.percentage|floatformat:1 }}%</strong>
+                    {% else %}
+                        <span class="text-muted">No total available</span>
+                    {% endif %}
+                </div>
 
-                            {% if item.has_total %}
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span>
-                                        {{ item.progress }} / {{ item.total }} {{ item.unit }}
-                                    </span>
-                                    <strong>{{ item.percentage|floatformat:1 }}%</strong>
-                                </div>
-
-                                <div class="progress mb-2" style="height: 12px;">
-                                    <div class="progress-bar bg-success"
-                                         role="progressbar"
-                                         style="width: {{ item.percentage|floatformat:1 }}%;"
-                                         aria-valuenow="{{ item.percentage }}"
-                                         aria-valuemin="0"
-                                         aria-valuemax="100">
-                                    </div>
-                                </div>
-
-                                <small class="text-success">
-                                    {{ item.remaining }} {{ item.unit }} remaining
-                                </small>
-                            {% else %}
-                                <p class="text-muted mb-0">
-                                    Total progress information is not available yet.
-                                </p>
-                            {% endif %}
-
+                {% if item.has_total %}
+                    <div class="progress mb-2" style="height: 12px;">
+                        <div
+                            class="progress-bar bg-success"
+                            role="progressbar"
+                            style="width: {{ item.percentage }}%;"
+                            aria-valuenow="{{ item.percentage }}"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
                         </div>
                     </div>
-                </div>
-            {% endfor %}
-        </div>
-    {% else %}
-        <div class="card shadow-sm border-0">
-            <div class="card-body text-center py-4">
-                <p class="text-muted mb-0">
-                    You don't have any media currently marked as In Progress.
-                </p>
+
+                    <small class="text-muted">
+                        {{ item.progress }} / {{ item.total }} {{ item.unit }}
+                        · {{ item.remaining }} {{ item.unit }} remaining
+                    </small>
+                {% else %}
+                    <p class="text-muted mb-0">
+                        Add the total value in Edit Media to enable progress tracking.
+                    </p>
+                {% endif %}
+
             </div>
         </div>
-    {% endif %}
+
+    {% empty %}
+        <p class="text-muted">
+            You don't have any media currently in progress.
+        </p>
+    {% endfor %}
+
 
 </div>
 {% endblock %}

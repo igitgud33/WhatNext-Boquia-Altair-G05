@@ -1,5 +1,5 @@
 from django import forms
-from .models import MediaItem, UserMedia, BookDetails, MovieDetails, GameDetails
+from .models import MediaItem, UserMedia, BookDetails, MovieDetails, GameDetails, GameAchievement
 
 # shared catalog info
 class MediaItemForm(forms.ModelForm):
@@ -28,8 +28,22 @@ class UserMediaForm(forms.ModelForm):
                 "rows": 3,
                 "placeholder": "Add your personal notes..."
 
-            })
+            }),
+
+            "achievements_unlocked": forms.CheckboxSelectMultiple(),
         }
+
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            if self.instance and self.instance.pk:
+                if self.instance.media.media_type.name == "Game":
+                    self.fields['achievements_unlocked'].queryset = (
+                        GameAchievement.objects.filter(media=self.instance.media)
+                    )
+                else:
+                    self.fields.pop("achievements_unlocked", None)
+            else:
+                self.fields.pop("achievements_unlocked", None)
 
 class BookDetailsForm(forms.ModelForm):
     class Meta:
@@ -46,5 +60,4 @@ class MovieDetailsForm(forms.ModelForm):
 class GameDetailsForm(forms.ModelForm):
     class Meta:
         model = GameDetails
-        fields = ['estimated_hours', 'total_achievements']
-    
+        fields = ['total_achievements']

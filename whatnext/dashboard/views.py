@@ -53,14 +53,14 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             elif media_type == "Movie":
                 details = getattr(entry.media, "movie_details", None)
                 progress = entry.minutes_watched or 0
-                total = details.total_minutes if details else None
+                total = details.runtime_minutes if details else None
                 unit = "minutes"
 
             elif media_type == "Game":
                 details = getattr(entry.media, "game_details", None)
-                progress = entry.hours_played or 0
-                total = details.total_hours if details else None
-                unit = "hours"
+                progress = entry.achievements_unlocked.count()
+                total = entry.media.achievements.count() if details else None
+                unit = "achievements"
             
             else:
                 continue

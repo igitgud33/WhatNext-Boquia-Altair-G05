@@ -54,11 +54,29 @@ class MovieDetails(models.Model):
 
 class GameDetails(models.Model):
     media = models.OneToOneField(MediaItem, on_delete=models.CASCADE, related_name="game_details")
-    estimated_hours = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True)
     total_achievements = models.PositiveIntegerField(null=True, blank=True)
 
     def __str__(self):
         return f"Game details - {self.media.title}"
+
+class GameAchievement(models.Model):
+    media = models.ForeignKey(
+        MediaItem,
+        on_delete=models.CASCADE,
+        related_name="achievements"
+    )
+    name = models.CharField(max_length=150)
+    description = models.TextField(blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['media', 'name'],
+                name='unique_game_achievement'
+            )
+        ]
+    def __str__(self):
+        return f"{self.media.title} - {self.name}"
 
 
 
@@ -76,10 +94,10 @@ class UserMedia(models.Model):
         related_name="backlog_entries"
     )
     media = models.ForeignKey(
-            MediaItem,
-            on_delete=models.CASCADE,
-            related_name="backlog_entries"
-        )
+        MediaItem,
+        on_delete=models.CASCADE,
+        related_name="backlog_entries"
+    )
 
 
     #separate media type item record (all optional)
@@ -89,7 +107,11 @@ class UserMedia(models.Model):
 
     hours_played = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True)
 
-    achievements_unlocked = models.PositiveIntegerField(null=True, blank=True)
+    achievements_unlocked = models.ManyToManyField(
+        GameAchievement,
+        blank=True,
+        related_name="unlocked_by"
+    )
 
 
 
@@ -148,13 +170,6 @@ class UserMedia(models.Model):
             details = getattr(self.media, "game_details", None)
 
             if details:
-                if(
-                    self.hours_played is not None
-                    and detials.estimated_hours is not None
-                    and self.hours_played > details.estimated_hours
-                ):
-                    errors["hours_played"] = ("Hours played cannot exceed the game's estimated hours.")
-
                 if(
                     self.achievements_unlocked is not None
                     and details.total_achievements is not None

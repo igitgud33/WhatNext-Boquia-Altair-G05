@@ -43,19 +43,17 @@
 
                         {% elif entry.media.media_type.type_name == "Game" %}
                             <div class="mb-3">
-                                <label for="{{ form.hours_played.id_for_label }}" class="form-label">
-                                    Hours Played
+                                <label class="form-label fw-bold">
+                                    Achievements
                                 </label>
-                                {{ form.hours_played }}
-                                {{ form.hours_played.errors }}
-                            </div>
 
-                            <div class="mb-3">
-                                <label for="{{ form.achievements_unlocked.id_for_label }}" class="form-label">
-                                    Achievements Unlocked
-                                </label>
-                                {{ form.achievements_unlocked }}
-                                {{ form.achievements_unlocked.errors }}
+                                {{ form.unlocked_achievements }}
+
+                                {% if not form.unlocked_achievements.field.queryset.exists %}
+                                    <p class="text-muted">
+                                        No achievements have been added to this game yet.
+                                    </p>
+                                {% endif %}
                             </div>
                         {% endif %}
                     </div>
