@@ -3,9 +3,9 @@
 {% block title %}Edit Media - WhatNext{% endblock %}
 
 {% block content %}
-<div class="container mt-4">
+<div class="container mt-4 mb-5">
     <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
+        <div class="col-md-8 col-lg-7">
 
             <div class="card shadow-sm border-0">
                 <div class="card-body p-4">
@@ -23,6 +23,60 @@
                             {{ details_form.as_p }}
                         {% endif %}
 
+                        {% if achievement_formset %}
+                            <hr>
+
+                            <h5 class="mb-3">Game Achievements</h5>
+
+                            {{ achievement_formset.management_form }}
+
+                            {{ achievement_formset.non_form_errors }}
+
+                            {% for achievement_form in achievement_formset %}
+                                <div class="border rounded p-3 mb-3">
+
+                                    {{ achievement_form.id }}
+
+                                    {% for hidden in achievement_form.hidden_fields %}
+                                        {{ hidden }}
+                                    {% endfor %}
+
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            Achievement Name
+                                        </label>
+                                        {{ achievement_form.name }}
+                                        {{ achievement_form.name.errors }}
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            Description
+                                        </label>
+                                        {{ achievement_form.description }}
+                                        {{ achievement_form.description.errors }}
+                                    </div>
+
+                                    {% if achievement_form.instance.pk %}
+                                        <div class="form-check">
+                                            {{ achievement_form.DELETE }}
+                                            <label class="form-check-label">
+                                                Delete this achievement
+                                            </label>
+                                        </div>
+                                    {% endif %}
+
+                                    {{ achievement_form.non_field_errors }}
+
+                                </div>
+                            {% endfor %}
+
+                            <p class="text-muted small">
+                                Add achievements individually. Existing achievements
+                                can be edited or marked for deletion.
+                            </p>
+                        {% endif %}
+
                         <div class="d-flex justify-content-between mt-4">
                             <a href="{% url 'catalog:media_list' %}"
                                class="btn btn-secondary">
@@ -33,6 +87,7 @@
                                 Save Changes
                             </button>
                         </div>
+
                     </form>
 
                 </div>

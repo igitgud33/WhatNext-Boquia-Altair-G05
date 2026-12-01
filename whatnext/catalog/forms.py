@@ -5,7 +5,7 @@ from .models import MediaItem, UserMedia, BookDetails, MovieDetails, GameDetails
 class MediaItemForm(forms.ModelForm):
     class Meta:
         model = MediaItem
-        fields = ['media_type', 'title', 'description', 'release_date', 'cover_image']
+        fields = ['media_type', 'title', 'description','release_date','cover_image']
         widgets = {
             "release_date": forms.DateInput(attrs={"type": "date"}),
             "description": forms.Textarea(attrs={"rows": 3}),
@@ -57,7 +57,24 @@ class MovieDetailsForm(forms.ModelForm):
         fields = ['runtime_minutes']
 
 
-class GameDetailsForm(forms.ModelForm):
+# individual game achievements
+class GameAchievementForm(forms.ModelForm):
     class Meta:
-        model = GameDetails
-        fields = ['total_achievements']
+        model = GameAchievement
+        fields = ['name', 'description']
+        widgets = {
+            "name": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 2,
+                "placeholder": "Achievement description"
+            }),
+        }
+
+# allow admins to manage multiple achievements for one game
+GameAchievementFormSet = forms.inlineformset_factory(
+    MediaItem,
+    GameAchievement,
+    form=GameAchievementForm,
+    extra=1,
+    can_delete=True
+)

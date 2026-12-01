@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import MediaItem, UserMedia
-from .forms import MediaItemForm, UserMediaForm, BookDetailsForm, MovieDetailsForm, GameDetailsForm
+from .forms import MediaItemForm, UserMediaForm, BookDetailsForm, MovieDetailsForm, GameAchievementFormSet
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
@@ -64,6 +64,7 @@ def add_media(request):
 
 # edit media view
 
+# edit media view
 @login_required
 def edit_media(request, media_id):
     media = get_object_or_404(MediaItem, id=media_id)
@@ -72,9 +73,9 @@ def edit_media(request, media_id):
         messages.error(request, "You do not have permission to edit this media.")
         return redirect("catalog:media_list")
 
-    # Determine the appropriate details form
     media_type = media.media_type.type_name
 
+    # Determine the appropriate details form
     if media_type == "Book":
         details_form_class = BookDetailsForm
         details_instance = getattr(media, "book_details", None)
@@ -83,13 +84,18 @@ def edit_media(request, media_id):
         details_form_class = MovieDetailsForm
         details_instance = getattr(media, "movie_details", None)
 
-    elif media_type == "Game":
-        details_form_class = GameDetailsForm
-        details_instance = getattr(media, "game_details", None)
-
     else:
         details_form_class = None
         details_instance = None
+
+    # Achievement formset only for games
+    if media_type == "Game":
+        achievement_formset = GameAchievementFormSet(
+            request.POST if request.method == "POST" else None,
+            instance=media
+        )
+    else:
+        achievement_formset = None
 
     if request.method == "POST":
         form = MediaItemForm(
@@ -103,15 +109,29 @@ def edit_media(request, media_id):
             instance=details_instance
         ) if details_form_class else None
 
-        if form.is_valid() and (
+        details_valid = (
             details_form is None or details_form.is_valid()
-        ):
-            form.save()
+        )
 
-            if details_form:
-                details = details_form.save(commit=False)
-                details.media = media
-                details.save()
+        achievements_valid = (
+            achievement_formset is None
+            or achievement_formset.is_valid()
+        )
+
+        if form.is_valid() and details_valid and achievements_valid:
+
+            from django.db import transaction
+
+            with transaction.atomic():
+                form.save()
+
+                if details_form:
+                    details = details_form.save(commit=False)
+                    details.media = media
+                    details.save()
+
+                if achievement_formset:
+                    achievement_formset.save()
 
             messages.success(request, "Media successfully updated!")
             return redirect("catalog:media_list")
@@ -126,8 +146,10 @@ def edit_media(request, media_id):
     return render(request, "catalog/admin/edit_media.html", {
         "form": form,
         "details_form": details_form,
+        "achievement_formset": achievement_formset,
         "media": media
     })
+
 
 
 # delete media view
