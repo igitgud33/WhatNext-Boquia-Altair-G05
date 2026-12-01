@@ -10,11 +10,6 @@
         <div>
             <h2>Media Catalog</h2>
             <p>Browse games, movies, and books, to add to your backlog.</p>
-
-            <!-- Temporary debug information -->
-            <small class="text-muted">
-                Debug: {{ user.username }} | Role: {{ user.role }}
-            </small>
         </div>
 
         {% if user.role == "ADMIN" %}

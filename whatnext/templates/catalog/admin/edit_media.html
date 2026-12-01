@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Edit Media - WhatNext{% endblock %}
@@ -17,6 +16,12 @@
                         {% csrf_token %}
 
                         {{ form.as_p }}
+
+                        {% if details_form %}
+                            <hr>
+                            <h5 class="mb-3">Media Details</h5>
+                            {{ details_form.as_p }}
+                        {% endif %}
 
                         <div class="d-flex justify-content-between mt-4">
                             <a href="{% url 'catalog:media_list' %}"
@@ -37,3 +42,4 @@
     </div>
 </div>
 {% endblock %}
+
