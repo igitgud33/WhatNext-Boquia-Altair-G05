@@ -1,4 +1,3 @@
-
 from django.test import TestCase
 from django.urls import reverse
 from django.contrib.auth import get_user_model
@@ -229,7 +228,12 @@ class CatalogFeatureTests(TestCase):
                 "media_type": self.media_type.id,
                 "title": "Updated Test Game",
                 "description": "Updated description.",
-                "release_date": "2025-01-01"
+                "release_date": "2025-01-01",
+
+                "achievements-TOTAL_FORMS": "0",
+                "achievements-INITIAL_FORMS": "0",
+                "achievements-MIN_NUM_FORMS": "0",
+                "achievements-MAX_NUM_FORMS": "1000",
             }
         )
 

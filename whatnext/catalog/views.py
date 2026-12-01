@@ -38,7 +38,8 @@ def add_media(request):
                 details_form = MovieDetailsForm(request.POST)
 
             elif media_type == "Game":
-                details_form = GameDetailsForm(request.POST)
+                messages.success(request, "Media successfully added!")
+                return redirect("catalog:media_list")
 
             else:
                 messages.error(request, "Invalid media type.")
@@ -61,8 +62,6 @@ def add_media(request):
     return render(request, "catalog/admin/add_media.html", {
         "form": form
     })
-
-# edit media view
 
 # edit media view
 @login_required
