@@ -48,20 +48,23 @@ class DashboardView(LoginRequiredMixin, TemplateView):
                 details = getattr(entry.media, "book_details", None)
                 progress = entry.pages_read or 0
                 total = details.total_pages if details else None
-                unit = "pages"
+                unit = "page"
+                unit_plural = "pages"
             
             elif media_type == "Movie":
                 details = getattr(entry.media, "movie_details", None)
                 progress = entry.minutes_watched or 0
                 total = details.runtime_minutes if details else None
-                unit = "minutes"
+                unit = "minute"
+                unit_plural = "minutes"
 
             elif media_type == "Game":
                 details = getattr(entry.media, "game_details", None)
                 progress = entry.achievements_unlocked.count()
                 total = entry.media.achievements.count() if details else None
-                unit = "achievements"
-            
+                unit = "achievement"
+                unit_plural = "achievements"
+
             else:
                 continue
 
@@ -78,6 +81,7 @@ class DashboardView(LoginRequiredMixin, TemplateView):
                 "total": total,
                 "remaining": remaining,
                 "unit": unit,
+                "unit_plural": unit_plural,
                 "percentage": percentage,
                 "has_total": has_total,
             })

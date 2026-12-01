@@ -85,8 +85,11 @@
                     </div>
 
                     <small class="text-muted">
-                        {{ item.progress }} / {{ item.total }} {{ item.unit }}
-                        · {{ item.remaining }} {{ item.unit }} remaining
+                        {{ item.progress }} / {{ item.total }}
+                        {% if item.total == 1 %}{{ item.unit }}{% else %}{{ item.unit_plural }}{% endif %}
+                        · {{ item.remaining }}
+                        {% if item.remaining == 1 %}{{ item.unit }}{% else %}{{ item.unit_plural }}{% endif %}
+                        remaining
                     </small>
                 {% else %}
                     <p class="text-muted mb-0">

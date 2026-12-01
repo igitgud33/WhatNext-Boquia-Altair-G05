@@ -47,9 +47,10 @@
                                     Achievements
                                 </label>
 
-                                {{ form.unlocked_achievements }}
+                                {{ form.achievements_unlocked }}
+                                {{ form.achievements_unlocked.errors }}
 
-                                {% if not form.unlocked_achievements.field.queryset.exists %}
+                                {% if not form.achievements_unlocked.field.queryset.exists %}
                                     <p class="text-muted">
                                         No achievements have been added to this game yet.
                                     </p>

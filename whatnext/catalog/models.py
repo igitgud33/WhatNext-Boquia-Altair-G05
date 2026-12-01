@@ -165,17 +165,9 @@ class UserMedia(models.Model):
                     if self.minutes_watched > details.runtime_minutes:
                         errors["minutes_watched"] = ("Minutes watched cannot exceed the movie's runtime.")
 
-        # game progress
+        # UserMediaForm already validates Game, so this just passes
         elif self.media.media_type.type_name == "Game":
-            details = getattr(self.media, "game_details", None)
-
-            if details:
-                if(
-                    self.achievements_unlocked is not None
-                    and details.total_achievements is not None
-                    and self.achievements_unlocked > details.total_achievements
-                ):
-                    errors["achievements_unlocked"] = ("Achievements unlocked cannot exceed the game's total achievements.")
+           pass
 
         if errors:
             raise ValidationError(errors)

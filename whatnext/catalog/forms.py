@@ -12,12 +12,21 @@ class MediaItemForm(forms.ModelForm):
         }
 
 # user's personal rating, review, & notes
+
 class UserMediaForm(forms.ModelForm):
     class Meta:
         model = UserMedia
-        
-        # ensures user only access these fields
-        fields = ['rating', 'review', 'notes', 'pages_read', 'minutes_watched', 'hours_played', 'achievements_unlocked']
+
+        fields = [
+            'rating',
+            'review',
+            'notes',
+            'pages_read',
+            'minutes_watched',
+            'hours_played',
+            'achievements_unlocked'
+        ]
+
         widgets = {
             "rating": forms.HiddenInput(),
             "review": forms.Textarea(attrs={
@@ -27,23 +36,23 @@ class UserMediaForm(forms.ModelForm):
             "notes": forms.Textarea(attrs={
                 "rows": 3,
                 "placeholder": "Add your personal notes..."
-
             }),
-
             "achievements_unlocked": forms.CheckboxSelectMultiple(),
         }
 
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            if self.instance and self.instance.pk:
-                if self.instance.media.media_type.name == "Game":
-                    self.fields['achievements_unlocked'].queryset = (
-                        GameAchievement.objects.filter(media=self.instance.media)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance and self.instance.pk:
+            if self.instance.media.media_type.type_name == "Game":
+                self.fields['achievements_unlocked'].queryset = (
+                    GameAchievement.objects.filter(
+                        media=self.instance.media
                     )
-                else:
-                    self.fields.pop("achievements_unlocked", None)
+                )
             else:
                 self.fields.pop("achievements_unlocked", None)
+
 
 class BookDetailsForm(forms.ModelForm):
     class Meta:
@@ -63,8 +72,12 @@ class GameAchievementForm(forms.ModelForm):
         model = GameAchievement
         fields = ['name', 'description']
         widgets = {
-            "name": forms.Textarea(attrs={
-                "class": "form-control",
+            "name": forms.TextInput(attrs={
+                "class": "form-control form-control-sm",
+                "placeholder": "Achievement name"
+            }),
+            "description": forms.Textarea(attrs={
+                "class": "form-control form-control-sm",
                 "rows": 2,
                 "placeholder": "Achievement description"
             }),
