@@ -21,8 +21,29 @@ class DashboardView(LoginRequiredMixin, TemplateView):
 
         context["member_count"] = CustomUser.objects.count()
         context["is_admin"] = (user.role == CustomUser.Role.ADMIN)
+
+        # collection stats
+        user_media = UserMedia.objects.filter(user=user)
+
+        context["total_media"] = user_media.count()
         
+        context["book_count"] = user_media.filter(
+            media__media_type__type_name="Book"
+        ).count()
         
+        context["movie_count"] = user_media.filter(
+            media__media_type__type_name="Movie"
+        ).count()
+        
+        context["game_count"] = user_media.filter(
+            media__media_type__type_name="Game"
+        ).count()
+
+        # recently updated media (five most recent)
+        context["recently_updated"] = user_media.select_related(
+            "media", "media__media_type"
+        ).order_by("-updated_at")[:5]
+
         # count entries by backlog status
         context["status_counts"] = [
             {
@@ -59,9 +80,8 @@ class DashboardView(LoginRequiredMixin, TemplateView):
                 unit_plural = "minutes"
 
             elif media_type == "Game":
-                details = getattr(entry.media, "game_details", None)
                 progress = entry.achievements_unlocked.count()
-                total = entry.media.achievements.count() if details else None
+                total = entry.media.achievements.count()
                 unit = "achievement"
                 unit_plural = "achievements"
 
