@@ -7,6 +7,32 @@
     <h2>My Backlog</h2>
     <p>Keep track of the games, movies, and books you want to experience.</p>
 
+    <form method="GET" class="row g-2 mb-4">
+        <div class="col-md-4">
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}"
+                        {% if selected_status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+                Filter
+            </button>
+
+            <a href="{% url 'catalog:my_backlog' %}"
+            class="btn btn-outline-secondary">
+                Reset
+            </a>
+        </div>
+    </form>
+
     {% if backlog_items %}
         <div class="row">
             {% for entry in backlog_items %}
@@ -65,7 +91,11 @@
             {% endfor %}
         </div>
     {% else %}
-        <p>Your backlog is currently empty. Browse the catalog to add some media!</p>
+        {% if selected_status %}
+            <p>No backlog items found with the selected status.</p>
+        {% else %}
+            <p>Your backlog is currently empty. Browse the catalog to add some media!</p>
+        {% endif %}
     {% endif %}
 </div>
 {% endblock %}

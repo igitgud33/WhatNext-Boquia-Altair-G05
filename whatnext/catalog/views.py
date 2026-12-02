@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from .models import MediaItem, UserMedia
+from .models import MediaItem, MediaType, UserMedia
 from .forms import MediaItemForm, UserMediaForm, BookDetailsForm, MovieDetailsForm, GameAchievementFormSet
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
@@ -13,11 +13,30 @@ def can_manage_media(user, media):
 
 
 # Create your views here.
+
 def media_list(request):
     media_items = MediaItem.objects.select_related("media_type").all()
+
+    search_query = request.GET.get("q", "").strip()
+    selected_media_type = request.GET.get("media_type", "").strip()
+
+    if search_query:
+        media_items = media_items.filter(title__icontains=search_query)
+
+    if selected_media_type:
+        media_items = media_items.filter(
+            media_type__type_name=selected_media_type
+        )
+
+    media_types = MediaType.objects.all().order_by("type_name")
+
     return render(request, "catalog/media_list.html", {
-        "media_items": media_items
+        "media_items": media_items,
+        "media_types": media_types,
+        "search_query": search_query,
+        "selected_media_type": selected_media_type,
     })
+
 
 @login_required
 def add_media(request):
@@ -192,11 +211,19 @@ def add_to_backlog(request, media_id):
 # backlog page
 @login_required
 def my_backlog(request):
-    backlog_items = UserMedia.objects.filter(user=request.user).select_related("media", "media__media_type")
+    backlog_items = UserMedia.objects.filter(
+        user=request.user
+    ).select_related("media", "media__media_type")
+
+    selected_status = request.GET.get("status", "").strip()
+
+    if selected_status:
+        backlog_items = backlog_items.filter(status=selected_status)
 
     return render(request, "catalog/my_backlog.html", {
         "backlog_items": backlog_items,
-        "status_choices": UserMedia.Status.choices
+        "status_choices": UserMedia.Status.choices,
+        "selected_status": selected_status,
     })
 
 # update status
