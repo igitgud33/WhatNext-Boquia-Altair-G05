@@ -1,4 +1,3 @@
-
 # Environment variables and secrets
 .env
 .env.*
@@ -18,7 +17,6 @@ __pycache__/
 
 # Django generated files
 *.log
-db.sqlite3
 media/
 
 # IDE/editor files
@@ -29,5 +27,3 @@ media/
 .DS_Store
 Thumbs.db
 
-#Django DB
-db.sqlite3
