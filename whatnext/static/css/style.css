@@ -1,0 +1,174 @@
+:root {
+    /* Primary palette */
+    --navy: #213885;
+    --denim: #5F3475;
+    --paper: #ECDFD2;
+    --cream: #FAF8F5;
+
+    /* Accents */
+    --orange: #893172;
+    --gold: #D5B7CE;
+
+    /* Neutrals */
+    --ink: #25243A;
+    --muted: #77747C;
+    --border: #CCCACC;
+}
+
+/* Base */
+
+
+body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "Aptos", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--navy);
+    font-family: "Aptos", "Segoe UI", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+/* Navbar */
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    background-color: var(--navy) !important;
+    min-height: 76px;
+    padding: 0.8rem 2rem;
+    border-bottom: 4px solid var(--denim);
+}
+
+.navbar-brand {
+    color: #FFFFFF !important;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand:hover {
+    color: var(--gold) !important;
+}
+
+.navbar .nav-link {
+    color: #FFFFFF !important;
+    font-weight: 500;
+    padding: 0.55rem 0.85rem !important;
+    border-radius: 6px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    background-color: var(--denim);
+    color: #FFFFFF !important;
+}
+
+.navbar .navbar-text {
+    color: #E8E5F0 !important;
+}
+
+.navbar .navbar-toggler {
+    border-color: rgba(255,255,255,0.5);
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.navbar form .btn {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 6px;
+    padding: 0.4rem 0.9rem;
+    font-weight: 600;
+}
+
+.navbar form .btn:hover {
+    background-color: var(--gold);
+    color: var(--navy);
+}
+
+
+/* Cards */
+
+.card {
+    background-color: var(--cream);
+    border: 1px solid var(--border) !important;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(24, 43, 73, 0.07);
+}
+
+.card-body {
+    padding: 1.4rem;
+}
+
+/* Buttons */
+
+.btn-primary {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-primary:hover {
+    background-color: var(--denim);
+    border-color: var(--denim);
+}
+
+.btn-warning {
+    background-color: var(--orange);
+    border-color: var(--orange);
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #B9663C;
+    border-color: #B9663C;
+    color: white;
+}
+
+/* Forms */
+
+.form-control,
+.form-select {
+    background-color: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 0.2rem rgba(212, 123, 74, 0.15);
+}
+
+/* Tables */
+
+.table {
+    --bs-table-bg: transparent;
+    color: var(--ink);
+}
+
+.table thead th {
+    color: var(--navy);
+    border-bottom: 2px solid var(--orange);
+}
+
+/* Links */
+
+a {
+    color: var(--denim);
+}
+
+a:hover {
+    color: var(--orange);
+}
