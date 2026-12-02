@@ -211,11 +211,19 @@ def add_to_backlog(request, media_id):
 # backlog page
 @login_required
 def my_backlog(request):
-    backlog_items = UserMedia.objects.filter(user=request.user).select_related("media", "media__media_type")
+    backlog_items = UserMedia.objects.filter(
+        user=request.user
+    ).select_related("media", "media__media_type")
+
+    selected_status = request.GET.get("status", "").strip()
+
+    if selected_status:
+        backlog_items = backlog_items.filter(status=selected_status)
 
     return render(request, "catalog/my_backlog.html", {
         "backlog_items": backlog_items,
-        "status_choices": UserMedia.Status.choices
+        "status_choices": UserMedia.Status.choices,
+        "selected_status": selected_status,
     })
 
 # update status
