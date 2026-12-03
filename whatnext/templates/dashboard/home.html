@@ -89,7 +89,7 @@
 
     <!-- progress tracking -->
         
-    <h4 class="mb-3">Currently In Progress</h4>
+    <h4 class="mb-3">Current Progress</h4>
 
     {% for item in progress_items %}
         <div class="card shadow-sm border-0 mb-3">
@@ -143,6 +143,107 @@
             You don't have any media currently in progress.
         </p>
     {% endfor %}
+    
+
+    <div class="row g-3 mt-2 mb-4">
+
+        <!-- wishlisted -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Wishlisted</h5>
+                        <span class="text-muted small">
+                            {{ recent_wishlisted|length }} shown
+                        </span>
+                    </div>
+
+                    {% for item in recent_wishlisted %}
+                        <div class="d-flex align-items-center gap-3 py-2
+                                    {% if not forloop.last %}border-bottom{% endif %}">
+
+                            {% if item.media.cover_image %}
+                                <img src="{{ item.media.cover_image.url }}"
+                                    alt="{{ item.media.title }} cover"
+                                    style="width: 45px; height: 60px; object-fit: cover;"
+                                    class="rounded">
+                            {% else %}
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                    style="width: 45px; height: 60px;">
+                                    <small class="text-muted">N/A</small>
+                                </div>
+                            {% endif %}
+
+                            <div class="min-width-0">
+                                <h6 class="mb-1">{{ item.media.title }}</h6>
+                                <small class="text-muted">
+                                    {{ item.media.media_type.type_name }}
+                                </small>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted mb-0">
+                            Nothing wishlisted yet.
+                        </p>
+                    {% endfor %}
+
+                    <a href="{% url 'catalog:my_backlog' %}?status=Wishlisted"
+                    class="btn btn-outline-secondary btn-sm mt-3">
+                        View Wishlisted
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- completed -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Completed</h5>
+                        <span class="text-muted small">
+                            {{ recent_completed|length }} shown
+                        </span>
+                    </div>
+
+                    {% for item in recent_completed %}
+                        <div class="d-flex align-items-center gap-3 py-2
+                                    {% if not forloop.last %}border-bottom{% endif %}">
+
+                            {% if item.media.cover_image %}
+                                <img src="{{ item.media.cover_image.url }}"
+                                    alt="{{ item.media.title }} cover"
+                                    style="width: 45px; height: 60px; object-fit: cover;"
+                                    class="rounded">
+                            {% else %}
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                    style="width: 45px; height: 60px;">
+                                    <small class="text-muted">N/A</small>
+                                </div>
+                            {% endif %}
+
+                            <div class="min-width-0">
+                                <h6 class="mb-1">{{ item.media.title }}</h6>
+                                <small class="text-muted">
+                                    {{ item.media.media_type.type_name }}
+                                </small>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted mb-0">
+                            No completed media yet.
+                        </p>
+                    {% endfor %}
+
+                    <a href="{% url 'catalog:my_backlog' %}?status=Completed"
+                    class="btn btn-outline-secondary btn-sm mt-3">
+                        View Completed
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
 
 
     <!-- recently updated -->

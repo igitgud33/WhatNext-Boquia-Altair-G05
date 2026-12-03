@@ -44,6 +44,20 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             "media", "media__media_type"
         ).order_by("-updated_at")[:5]
 
+        # recently wishlisted media (3)
+        context["recent_wishlisted"] = user_media.filter(
+            status=UserMedia.Status.WISHLISTED
+        ).select_related(
+            "media", "media__media_type"
+        ).order_by("-updated_at")[:3]
+
+        # recently completed media (3)
+        context["recent_completed"] = user_media.filter(
+                    status=UserMedia.Status.COMPLETED
+                ).select_related(
+                    "media", "media__media_type"
+                ).order_by("-updated_at")[:3]
+
         # count entries by backlog status
         context["status_counts"] = [
             {
