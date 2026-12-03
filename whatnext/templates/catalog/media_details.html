@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ media.title }} - WhatNext{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+
+    <!-- Back navigation -->
+    <div class="mb-3">
+        <a href="{% url 'catalog:media_list' %}" class="btn btn-outline-secondary btn-sm">
+            &larr; Back to Catalog
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Cover image -->
+        <div class="col-md-4 col-lg-3">
+            {% if media.cover_image %}
+                <img src="{{ media.cover_image.url }}"
+                     alt="{{ media.title }} cover"
+                     class="img-fluid rounded shadow-sm w-100">
+            {% else %}
+                <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                     style="min-height: 350px;">
+                    <span class="text-muted">No Cover Available</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Main media information -->
+        <div class="col-md-8 col-lg-9">
+
+            <span class="badge bg-secondary mb-2">
+                {{ media.media_type.type_name }}
+            </span>
+
+            <h2>{{ media.title }}</h2>
+
+            <p class="text-muted">
+                Release Date: {{ media.release_date|date:"F d, Y" }}
+            </p>
+
+            <h5 class="mt-4">About this {{ media.media_type.type_name|lower }}</h5>
+
+            <p>{{ media.description|default:"No description available."|linebreaksbr }}</p>
+
+            <!-- Type-specific information -->
+            <hr>
+            <h5>Media Information</h5>
+
+            {% if media.media_type.type_name == "Book" %}
+                {% if type_details and type_details.total_pages %}
+                    <p><strong>Total Pages:</strong> {{ type_details.total_pages }}</p>
+                {% else %}
+                    <p class="text-muted">Page count unavailable.</p>
+                {% endif %}
+
+            {% elif media.media_type.type_name == "Movie" %}
+                {% if type_details and type_details.runtime_minutes %}
+                    <p><strong>Runtime:</strong> {{ type_details.runtime_minutes }} minutes</p>
+                {% else %}
+                    <p class="text-muted">Runtime unavailable.</p>
+                {% endif %}
+
+            {% elif media.media_type.type_name == "Game" %}
+                {% if type_details and type_details.total_achievements %}
+                    <p><strong>Total Achievements:</strong> {{ type_details.total_achievements }}</p>
+                {% endif %}
+
+                {% if achievements %}
+                    <h6 class="mt-3">Achievements</h6>
+                    <ul>
+                        {% for achievement in achievements %}
+                            <li>
+                                <strong>{{ achievement.name }}</strong>
+                                {% if achievement.description %}
+                                    - {{ achievement.description }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No achievements listed.</p>
+                {% endif %}
+            {% endif %}
+
+            <hr>
+
+            <!-- User's personal backlog information -->
+            <h5>Your Backlog</h5>
+
+            {% if entry %}
+
+                <p><strong>Status:</strong> {{ entry.get_status_display }}</p>
+
+                {% if entry.rating %}
+                    <p><strong>Your Rating:</strong> {{ entry.rating }}/5</p>
+                {% endif %}
+
+                {% if entry.review %}
+                    <p><strong>Your Review:</strong></p>
+                    <p>{{ entry.review|linebreaksbr }}</p>
+                {% endif %}
+
+                {% if entry.notes %}
+                    <p><strong>Your Notes:</strong></p>
+                    <p>{{ entry.notes|linebreaksbr }}</p>
+                {% endif %}
+
+                <!-- Progress information -->
+                {% if media.media_type.type_name == "Book" %}
+                    <p><strong>Pages Read:</strong> {{ entry.pages_read|default:0 }} / {{ type_details.total_pages|default:"Unknown" }}</p>
+
+                {% elif media.media_type.type_name == "Movie" %}
+                    <p><strong>Minutes Watched:</strong> {{ entry.minutes_watched|default:0 }} / {{ type_details.runtime_minutes|default:"Unknown" }}</p>
+
+                {% elif media.media_type.type_name == "Game" %}
+                    <p><strong>Hours Played:</strong> {{ entry.hours_played|default:0 }}</p>
+                    <p><strong>Achievements Unlocked:</strong> {{ entry.achievements_unlocked.count }} / {{ achievements.count }}</p>
+                {% endif %}
+
+                <p class="text-muted small">
+                    Added: {{ entry.date_added|date:"F d, Y" }}<br>
+                    Last Updated: {{ entry.updated_at|date:"F d, Y" }}
+                </p>
+
+                <a href="{% url 'catalog:edit_user_media' entry.id %}"
+                   class="btn btn-primary">
+                    Edit Tracking Details
+                </a>
+
+            {% else %}
+
+                <p class="text-muted">
+                    You haven't added this item to your backlog yet.
+                </p>
+
+                <form method="POST"
+                      action="{% url 'catalog:add_to_backlog' media.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">
+                        Add to My Backlog
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

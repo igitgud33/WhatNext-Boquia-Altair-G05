@@ -39,6 +39,48 @@ def media_list(request):
 
 
 @login_required
+def media_details(request, media_id):
+    media = get_object_or_404(
+        MediaItem.objects.select_related("media_type"),
+        id=media_id
+    )
+
+    # Get this user's backlog entry, if one exists
+    entry = UserMedia.objects.filter(
+        user=request.user,
+        media=media
+    ).first()
+
+    # Get type-specific details
+    media_type = media.media_type.type_name
+
+    if media_type == "Book":
+        type_details = getattr(media, "book_details", None)
+
+    elif media_type == "Movie":
+        type_details = getattr(media, "movie_details", None)
+
+    elif media_type == "Game":
+        type_details = getattr(media, "game_details", None)
+
+    else:
+        type_details = None
+
+    achievements = (
+        media.achievements.all()
+        if media_type == "Game"
+        else None
+    )
+
+    return render(request, "catalog/media_details.html", {
+        "media": media,
+        "entry": entry,
+        "type_details": type_details,
+        "achievements": achievements,
+    })
+
+
+@login_required
 def add_media(request):
     if request.method == "POST":
         form = MediaItemForm(request.POST, request.FILES)
