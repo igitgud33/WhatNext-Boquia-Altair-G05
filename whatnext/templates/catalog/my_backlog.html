@@ -62,13 +62,10 @@
 
                                 <div class="media-card-details">
 
-                                    <p class="media-card-description">
-                                        {{ entry.media.description|default:"No description available." }}
-                                    </p>
-
-                                    <small class="d-block mb-2">
-                                        Status: {{ entry.get_status_display }}
-                                    </small>
+                                    <a href="{% url 'catalog:media_details' entry.media.id %}"
+                                    class="btn btn-outline-light btn-sm w-100 mb-2">
+                                        View Details
+                                    </a>
 
                                     <form method="POST"
                                         action="{% url 'catalog:update_backlog_status' entry.id %}">

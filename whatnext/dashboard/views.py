@@ -54,11 +54,11 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             for value, label in UserMedia.Status.choices
         ]
 
-        # Retrieve currently active media
-        entries = UserMedia.objects.filter(
-            user=user, 
-            status=UserMedia.Status.IN_PROGRESS
-        ).select_related("media", "media__media_type")
+
+        # Retrieve media with progress or In Progress status
+        entries = user_media.select_related(
+            "media", "media__media_type"
+        )
 
         progress_items = []
 
@@ -71,7 +71,7 @@ class DashboardView(LoginRequiredMixin, TemplateView):
                 total = details.total_pages if details else None
                 unit = "page"
                 unit_plural = "pages"
-            
+
             elif media_type == "Movie":
                 details = getattr(entry.media, "movie_details", None)
                 progress = entry.minutes_watched or 0
@@ -88,10 +88,16 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             else:
                 continue
 
-            
+            # Include entries with recorded progress or In Progress status
+            if entry.status != UserMedia.Status.IN_PROGRESS and progress <= 0:
+                continue
+
             has_total = total is not None and total > 0
-            
-            percentage = (min(float(progress / total * 100), 100) if has_total else 0)
+
+            percentage = (
+                min(float(progress / total * 100), 100)
+                if has_total else 0
+            )
 
             remaining = max(total - progress, 0) if has_total else None
 
@@ -107,5 +113,6 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             })
 
         context["progress_items"] = progress_items
+
 
         return context
