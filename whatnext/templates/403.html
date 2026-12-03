@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied - WhatNext{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h1 class="display-1 fw-bold text-primary">403</h1>
+    <h2>Access Denied</h2>
+    <p class="text-muted">
+        Sorry! You don't have permission to access this page.
+    </p>
+    <a href="{% url 'catalog:media_list' %}" class="btn btn-primary mt-3">
+        Return to Media Catalog
+    </a>
+</div>
+{% endblock %}
