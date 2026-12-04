@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - WhatNext{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h1 class="display-1 fw-bold text-primary">500</h1>
+    <h2>Something Went Wrong</h2>
+    <p class="text-muted">
+        Sorry! Something went wrong on our end.
+        Please try again later.
+    </p>
+    <a href="{% url 'catalog:media_list' %}" class="btn btn-primary mt-3">
+        Return to Media Catalog
+    </a>
+</div>
+{% endblock %}

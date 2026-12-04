@@ -27,3 +27,7 @@ media/
 .DS_Store
 Thumbs.db
 
+
+#DB
+db.sqlite3
+

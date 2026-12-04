@@ -11,7 +11,7 @@ class CustomUserCreationForm(UserCreationForm):
         email = self.cleaned_data["email"]
 
         if CustomUser.objects.filter(email__iexact=email).exists():
-            raise forms.validationError("This email is already registered.")
+            raise forms.ValidationError("This email is already registered.")
 
         return email
 
