@@ -37,6 +37,7 @@ def media_list(request):
         "selected_media_type": selected_media_type,
     })
 
+
 @login_required
 def media_details(request, media_id):
     media = get_object_or_404(
