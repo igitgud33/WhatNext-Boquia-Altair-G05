@@ -29,7 +29,7 @@ urlpatterns = [
     path("catalog/", include("catalog.urls")),
     path("admin-panel/", admin_dashboard, name="admin_dashboard"),
     path("accounts/", include("accounts.urls")),  
-    path("test-500/", views.test_500, name="test_500"),
+    #path("test-500/", views.test_500, name="test_500"),
 
 ]
 
