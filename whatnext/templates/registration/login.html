@@ -1,11 +1,150 @@
+
 {% extends "base.html" %}
 
+{% block title %}Log In - WhatNext{% endblock %}
+
 {% block content %}
-<h2>Log In</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p}}
-    <button type="submit">Log In</button>
-</form>
-<p>No Acccount? <a href="{% url 'signup' %}">Sign Up Here</a></p>
+<style>
+.auth-wrapper {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: #FFFFFF;
+    border: 1px solid #CCCACC;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 30px rgba(33, 56, 133, 0.08);
+}
+
+.auth-card .auth-logo {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: #213885;
+    margin-bottom: 28px;
+}
+
+.auth-card .auth-logo span {
+    color: #893172;
+}
+
+.auth-card h2 {
+    text-align: center;
+    color: #25243A;
+    margin-bottom: 8px;
+}
+
+.auth-card .auth-description {
+    text-align: center;
+    color: #77747C;
+    margin-bottom: 30px;
+}
+
+.auth-card form p {
+    margin-bottom: 18px;
+}
+
+.auth-card form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #25243A;
+}
+
+.auth-card form input {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #CCCACC;
+    border-radius: 7px;
+    background: #FAF8F5;
+}
+
+.auth-card form input:focus {
+    outline: none;
+    border-color: #5F3475;
+    box-shadow: 0 0 0 3px rgba(95, 52, 117, 0.12);
+}
+
+.auth-card .errorlist {
+    color: #B42318;
+    font-size: 13px;
+}
+
+.auth-card .auth-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #213885;
+    color: white;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.auth-card .auth-button:hover {
+    background: #5F3475;
+}
+
+.auth-card .auth-footer {
+    text-align: center;
+    margin: 25px 0 0;
+    color: #77747C;
+    font-size: 14px;
+}
+
+.auth-card .auth-footer a {
+    color: #5F3475;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+}
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            WhatNext<span>.</span>
+        </div>
+
+        <h2>Welcome back!</h2>
+        <p class="auth-description">
+            Log in to continue managing your media collection.
+        </p>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="auth-button">
+                Log In
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="{% url 'signup' %}">Sign up</a>
+        </p>
+
+    </div>
+</div>
 {% endblock %}

@@ -18,14 +18,24 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from accounts.views import admin_dashboard
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("accounts/", include("accounts.urls")),
     path("accounts/", include("django.contrib.auth.urls")),
     path("", include("dashboard.urls")),
-    path("catalog/", include("catalog.urls"))
+    path("catalog/", include("catalog.urls")),
+    path("admin-panel/", admin_dashboard, name="admin_dashboard"),
+    path("accounts/", include("accounts.urls")),  
+    #path("test-500/", views.test_500, name="test_500"),
+
 ]
+
+handler404 = "django.views.defaults.page_not_found"
+handler403 = "django.views.defaults.permission_denied"
+handler500 = "django.views.defaults.server_error"
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
