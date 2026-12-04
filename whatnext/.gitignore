@@ -31,3 +31,17 @@ Thumbs.db
 #DB
 db.sqlite3
 
+.neon
+node_modules/
+
+# Environment files and database exports
+.env
+.env.*
+!.env.example
+sqlite_transfer.json
+sqlite_transfer_clean.json
+
+# Neon CLI files not needed by Django
+neon.ts
+package.json
+package-lock.json
