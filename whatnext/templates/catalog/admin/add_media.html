@@ -38,28 +38,6 @@
                                min="1">
                     </div>
                 </div>
-
-                <div id="game-fields" style="display: none;">
-                    <h5>Game Details</h5>
-                    <div class="mb-3">
-                        <label for="id_estimated_hours" class="form-label">
-                            Estimated Hours
-                        </label>
-                        <input type="number" name="estimated_hours"
-                               id="id_estimated_hours" class="form-control"
-                               min="0" step="0.01">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="id_total_achievements" class="form-label">
-                            Total Achievements
-                        </label>
-                        <input type="number" name="total_achievements"
-                               id="id_total_achievements" class="form-control"
-                               min="0">
-                    </div>
-                </div>
-
                 <button type="submit" class="btn btn-primary">
                     Submit Media
                 </button>
@@ -79,15 +57,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const bookFields = document.getElementById("book-fields");
     const movieFields = document.getElementById("movie-fields");
-    const gameFields = document.getElementById("game-fields");
 
     function updateDetailsFields() {
         const selected = mediaType.options[mediaType.selectedIndex].text;
 
         bookFields.style.display = selected === "Book" ? "block" : "none";
-        movieFields.style.display = selected === "Movie" ? "block" : "none";
-        gameFields.style.display = selected === "Game" ? "block" : "none";
-    }
+        movieFields.style.display = selected === "Movie" ? "block" : "none";    }
 
     mediaType.addEventListener("change", updateDetailsFields);
     updateDetailsFields();
