@@ -1,126 +1,89 @@
 # WhatNext
 
-**WhatNext** is a web-based personal media backlog management system that helps users organize and track their games, movies, and books in one centralized platform.
+**WhatNext** is a web-based personal media backlog management system that allows users to organize and track their games, movies, and books in one centralized platform.
 
-Instead of managing separate lists across different platforms, users can browse a shared media catalog, add titles to their personal backlogs, and monitor their progress through different completion statuses.
+Instead of maintaining separate lists across different platforms, users can manage their media collections, monitor their progress, and keep track of what they plan to experience next.
 
-## Core Features
+## Live Demo
 
-### Media Catalog
-- Browse available games, movies, and books.
-- View media information, including titles, descriptions, release dates, and cover images.
-- Submit new media items to the catalog.
+[WhatNext – Live Website](https://whatnext-yuiy.onrender.com)
 
-### Personal Backlog Management
-- Add catalog items to a personal backlog.
-- View saved media in one centralized list.
-- Update the status of each item:
+## Features
+
+- **User Authentication** – Register, log in, and securely manage user accounts.
+- **Media Catalog** – Browse a shared catalog of games, movies, and books.
+- **Media Management** – Add, view, edit, and delete media entries (subject to user permissions).
+- **Search and Filtering** – Search for media titles and filter entries by backlog status.
+- **Personal Backlog** – Organize media using statuses:
   - Wishlisted
   - In Progress
   - On Hold
   - Dropped
   - Completed
-- Remove items from a personal backlog without deleting them from the shared catalog.
-
-### User Accounts
-- Register and log in to a personal account.
-- Manage personal backlog entries associated with the authenticated user.
+- **Ratings and Reviews** – Record personal ratings and reviews for media.
+- **Dashboard Analytics** – View basic statistics and progress summaries.
+- **Collection Statistics** – Monitor information about your personal media collection.
+- **Media Covers** – Upload and display cover images.
 
 ## Technologies Used
 
-- **Backend:** Python, Django
-- **Frontend:** HTML, CSS, Bootstrap
-- **Database:** PostgreSQL (for the configured deployment/final database)
-- **Image Handling:** Pillow
-- **Version Control:** Git and GitHub
+| Category | Technology |
+|---|---|
+| Backend | Python, Django |
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| Database | PostgreSQL |
+| Media Storage | Cloudinary |
+| Static File Serving | WhiteNoise |
+| Deployment | Render |
 
-## Project Setup
+## Installation and Setup
 
-Follow these steps to run WhatNext locally.
+1. Clone the repository:
 
-### 1. Clone the Repository
+   ```bash
+   git clone https://github.com/igitgud33/WhatNext-Boquia-Altair-G05.git
+   ```
 
-```bash
-git clone https://github.com/igitgud33/WhatNext-Boquia-Altair-G05.git
-cd WhatNext-Boquia-Altair-G05
-```
+2. Navigate to the project directory:
 
-### 2. Create and Activate a Virtual Environment
+   ```bash
+   cd WhatNext-Boquia-Altair-G05/whatnext
+   ```
 
-```bash
-python -m venv .venv
-```
+3. Create and activate a virtual environment:
 
-For Windows PowerShell:
+   ```bash
+   python -m venv .venv
+   ```
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+4. Install dependencies:
 
-### 3. Install Dependencies
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```bash
-pip install -r requirements.txt
-```
+5. Configure your environment variables in a `.env` file. Refer to the project's required settings for database, Django, and Cloudinary configuration.
 
-### 4. Configure Environment Variables
+6. Apply database migrations:
 
-Create a `.env` file in the project directory and provide the required environment variables for your database and Django configuration.
+   ```bash
+   python manage.py migrate
+   ```
 
-**Do not commit your `.env` file or expose secret keys and database credentials.**
+7. Start the development server:
 
-### 5. Apply Database Migrations
+   ```bash
+   python manage.py runserver
+   ```
 
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
+8. Open the local development address:
 
-### 6. Create an Administrator Account (Optional)
+   ```text
+   http://127.0.0.1:8000/
+   ```
 
-```bash
-python manage.py createsuperuser
-```
+## Project Repository
 
-Follow the prompts to create an administrator account.
+[GitHub – WhatNext](https://github.com/igitgud33/WhatNext-Boquia-Altair-G05)
 
-### 7. Run the Development Server
 
-```bash
-python manage.py runserver
-```
-
-Open the following address in your browser:
-
-`http://127.0.0.1:8000/`
-
-## Project Structure
-
-```text
-WhatNext-Boquia-Altair-G05/
-│
-├── whatnext/
-│   ├── accounts/
-│   ├── catalog/
-│   ├── dashboard/
-│   ├── templates/
-│   ├── media/
-│   ├── manage.py
-│   └── ...
-│
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-## Development Notes
-
-- The project is developed using Django's template-based architecture.
-- Media catalog records and individual user backlog entries are stored separately.
-- Each backlog entry belongs to a specific authenticated user.
-- Removing an item from a user's backlog does not remove the corresponding catalog record.
-
-## Contributors
-
-**Project:** WhatNext  
-**Repository:** [WhatNext-Boquia-Altair-G05](https://github.com/igitgud33/WhatNext-Boquia-Altair-G05)
