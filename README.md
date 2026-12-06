@@ -82,8 +82,3 @@ Instead of maintaining separate lists across different platforms, users can mana
    http://127.0.0.1:8000/
    ```
 
-## Project Repository
-
-[GitHub – WhatNext](https://github.com/igitgud33/WhatNext-Boquia-Altair-G05)
-
-
