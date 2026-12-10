@@ -95,7 +95,8 @@ class DashboardView(LoginRequiredMixin, TemplateView):
 
             elif media_type == "Game":
                 progress = entry.achievements_unlocked.count()
-                total = entry.media.achievements.count()
+                game_details = getattr(entry.media, "game_details", None)
+                total = game_details.achievements.count() if game_details else 0
                 unit = "achievement"
                 unit_plural = "achievements"
 

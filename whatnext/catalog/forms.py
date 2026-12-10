@@ -47,7 +47,7 @@ class UserMediaForm(forms.ModelForm):
             if self.instance.media.media_type.type_name == "Game":
                 self.fields['achievements_unlocked'].queryset = (
                     GameAchievement.objects.filter(
-                        media=self.instance.media
+                        game_details__media=self.instance.media
                     )
                 )
             else:
@@ -85,7 +85,7 @@ class GameAchievementForm(forms.ModelForm):
 
 # allow admins to manage multiple achievements for one game
 GameAchievementFormSet = forms.inlineformset_factory(
-    MediaItem,
+    GameDetails,
     GameAchievement,
     form=GameAchievementForm,
     extra=1,

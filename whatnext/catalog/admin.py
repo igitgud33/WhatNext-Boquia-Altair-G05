@@ -8,6 +8,6 @@ admin.site.register(UserMedia)
 
 @admin.register(GameAchievement)
 class GameAchievementAdmin(admin.ModelAdmin):
-    list_display = ("name", "media")
-    search_fields = ("name", "media__title")
-    list_filter = ("media__media_type",)
+    list_display = ("name", "game_details")
+    search_fields = ("name", "game_details__media__title")
+    list_filter = ("game_details__media__media_type",)

@@ -60,8 +60,8 @@ class GameDetails(models.Model):
         return f"Game details - {self.media.title}"
 
 class GameAchievement(models.Model):
-    media = models.ForeignKey(
-        MediaItem,
+    game_details = models.ForeignKey(
+        GameDetails,
         on_delete=models.CASCADE,
         related_name="achievements"
     )
@@ -71,12 +71,12 @@ class GameAchievement(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=['media', 'name'],
+                fields=['game_details', 'name'],
                 name='unique_game_achievement'
             )
         ]
     def __str__(self):
-        return f"{self.media.title} - {self.name}"
+        return f"{self.game_details.media.title} - {self.name}"
 
 
 

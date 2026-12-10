@@ -3,7 +3,7 @@ from django.urls import reverse
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 
-from .models import MediaItem, MediaType, UserMedia
+from .models import MediaItem, MediaType, UserMedia, GameDetails
 
 User = get_user_model()
 
@@ -34,6 +34,10 @@ class CatalogFeatureTests(TestCase):
             description="A test game.",
             release_date=timezone.now(),
             created_by=self.user
+        )
+
+        self.game_details = GameDetails.objects.create(
+            media=self.media
         )
 
     def test_add_media_valid(self):

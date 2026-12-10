@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from .models import MediaItem, MediaType, UserMedia
+from .models import MediaItem, MediaType, UserMedia, GameDetails, GameAchievement
 from .forms import MediaItemForm, UserMediaForm, BookDetailsForm, MovieDetailsForm, GameAchievementFormSet
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
@@ -67,8 +67,8 @@ def media_details(request, media_id):
         type_details = None
 
     achievements = (
-        media.achievements.all()
-        if media_type == "Game"
+        type_details.achievements.all()
+        if media_type == "Game" and type_details
         else None
     )
 
@@ -99,6 +99,7 @@ def add_media(request):
                 details_form = MovieDetailsForm(request.POST)
 
             elif media_type == "Game":
+                GameDetails.objects.create(media=media)
                 messages.success(request, "Media successfully added!")
                 return redirect("catalog:media_list")
 
@@ -143,6 +144,10 @@ def edit_media(request, media_id):
     elif media_type == "Movie":
         details_form_class = MovieDetailsForm
         details_instance = getattr(media, "movie_details", None)
+    
+    elif media_type == "Game":
+        details_form_class = None
+        details_instance, _ = GameDetails.objects.get_or_create(media=media)
 
     else:
         details_form_class = None
@@ -152,7 +157,7 @@ def edit_media(request, media_id):
     if media_type == "Game":
         achievement_formset = GameAchievementFormSet(
             request.POST if request.method == "POST" else None,
-            instance=media
+            instance=details_instance
         )
     else:
         achievement_formset = None
