@@ -82,6 +82,11 @@ def media_details(request, media_id):
 
 @login_required
 def add_media(request):
+    # admin only 
+    if request.user.role != "ADMIN":
+        messages.error(request, "You do not have permission to add media.")
+        return redirect("catalog:media_list")
+
     if request.method == "POST":
         form = MediaItemForm(request.POST, request.FILES)
 
